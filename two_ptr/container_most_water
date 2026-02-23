@@ -1,0 +1,15 @@
+class Solution {
+public:
+    int maxArea(vector<int>& height) {
+        int big=0, l =0 , r=height.size()-1, current=0;
+        while(l<r) {
+            current = (height[l] < height[r]) ? (r-l)*height[l] : (r-l)*height[r];
+            if(height[l]<height[r])
+                l++;
+            else
+                r--;
+            big = max(current,big);
+        }
+        return big;
+    }
+};
